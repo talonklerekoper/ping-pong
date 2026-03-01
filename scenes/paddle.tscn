@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://dienmufogf2cw"]
+
+[ext_resource type="Texture2D" uid="uid://dbrjf1iy36h1h" path="res://assets/white_rectangle.png" id="1_3xiby"]
+[ext_resource type="Script" uid="uid://dklmamebnn6ry" path="res://scenes/paddle.gd" id="1_y7wee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7wee"]
+size = Vector2(20, 125)
+
+[node name="Paddle" type="AnimatableBody2D"]
+collision_layer = 2
+collision_mask = 5
+sync_to_physics = false
+script = ExtResource("1_y7wee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_y7wee")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(20, 125)
+texture = ExtResource("1_3xiby")

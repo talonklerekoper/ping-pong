@@ -1,0 +1,98 @@
+[gd_scene load_steps=8 format=3 uid="uid://fwrfge46hcsg"]
+
+[ext_resource type="Texture2D" uid="uid://sl8n45ttfbsl" path="res://assets/black_rectangle.png" id="1_lbhrr"]
+[ext_resource type="Script" uid="uid://c3ikiaghlgbe1" path="res://scenes/game.gd" id="1_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dienmufogf2cw" path="res://scenes/paddle.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://dbrjf1iy36h1h" path="res://assets/white_rectangle.png" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://ewjide4fh5e" path="res://scenes/user_interface/game_user_interface.tscn" id="5_iywne"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwrxv"]
+size = Vector2(1920, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(100, 1080)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_p57ef")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+scale = Vector2(1920, 1080)
+texture = ExtResource("1_lbhrr")
+
+[node name="BallBounds" type="Node2D" parent="."]
+
+[node name="TopLeftBallBound" type="Marker2D" parent="BallBounds"]
+unique_name_in_owner = true
+position = Vector2(50, 100)
+
+[node name="BottomRightBallBound" type="Marker2D" parent="BallBounds"]
+unique_name_in_owner = true
+position = Vector2(1870, 1040)
+
+[node name="Borders" type="Node2D" parent="."]
+
+[node name="TopBorder" type="StaticBody2D" parent="Borders"]
+unique_name_in_owner = true
+position = Vector2(960, 85)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/TopBorder"]
+shape = SubResource("RectangleShape2D_uwrxv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Borders/TopBorder"]
+scale = Vector2(1920, 10)
+texture = ExtResource("2_yqjtg")
+
+[node name="BottomBorder" type="StaticBody2D" parent="Borders"]
+unique_name_in_owner = true
+position = Vector2(960, 1055)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/BottomBorder"]
+shape = SubResource("RectangleShape2D_uwrxv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Borders/BottomBorder"]
+scale = Vector2(1920, 10)
+texture = ExtResource("2_yqjtg")
+
+[node name="ScoringZones" type="Node2D" parent="."]
+
+[node name="LeftScoringZone" type="Area2D" parent="ScoringZones"]
+position = Vector2(-50, 540)
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoringZones/LeftScoringZone"]
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="RightScoringZone" type="Area2D" parent="ScoringZones"]
+position = Vector2(1970, 540)
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoringZones/RightScoringZone"]
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="Paddles" type="Node2D" parent="."]
+
+[node name="Paddle1" parent="Paddles" instance=ExtResource("1_uwrxv")]
+unique_name_in_owner = true
+position = Vector2(30, 540)
+
+[node name="Paddle2" parent="Paddles" instance=ExtResource("1_uwrxv")]
+unique_name_in_owner = true
+position = Vector2(1890, 540)
+player = 1
+
+[node name="Balls" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CountdownMenus" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="GameUserInterface" parent="." instance=ExtResource("5_iywne")]
+unique_name_in_owner = true
+
+[connection signal="body_entered" from="ScoringZones/LeftScoringZone" to="." method="_on_scoring_zone_body_entered"]
+[connection signal="body_entered" from="ScoringZones/RightScoringZone" to="." method="_on_scoring_zone_body_entered"]

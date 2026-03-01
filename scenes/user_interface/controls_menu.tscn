@@ -1,0 +1,93 @@
+[gd_scene load_steps=9 format=3 uid="uid://cv7ykv0jvxg1"]
+
+[ext_resource type="Script" uid="uid://bac3un5xrevfd" path="res://scenes/user_interface/controls_menu.gd" id="1_kdy74"]
+[ext_resource type="Theme" uid="uid://dpr2abuxv1323" path="res://resources/default.tres" id="2_5qlyv"]
+[ext_resource type="Theme" uid="uid://duoxikgb4g0l4" path="res://resources/control_display.tres" id="2_jfu8g"]
+[ext_resource type="Texture2D" uid="uid://mnski862iql5" path="res://assets/key_w.png" id="3_knfhs"]
+[ext_resource type="Texture2D" uid="uid://dbrjf1iy36h1h" path="res://assets/white_rectangle.png" id="4_jfu8g"]
+[ext_resource type="Texture2D" uid="uid://vrcwi5vgj0mt" path="res://assets/key_s.png" id="5_8jatx"]
+[ext_resource type="Texture2D" uid="uid://ikvecy0t0gy3" path="res://assets/key_arrow_up.png" id="7_62f8b"]
+[ext_resource type="Texture2D" uid="uid://c67h826efnlnd" path="res://assets/key_arrow_down.png" id="8_2q5co"]
+
+[node name="ControlsMenu" type="CanvasLayer"]
+script = ExtResource("1_kdy74")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LeftPaddle" type="VBoxContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.5
+anchor_right = 0.2
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_jfu8g")
+
+[node name="KeyW" type="TextureRect" parent="LeftPaddle"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("3_knfhs")
+
+[node name="Paddle" type="TextureRect" parent="LeftPaddle"]
+custom_minimum_size = Vector2(20, 125)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_jfu8g")
+
+[node name="KeyS" type="TextureRect" parent="LeftPaddle"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("5_8jatx")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.9
+anchor_right = 0.5
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_5qlyv")
+
+[node name="BackButton" type="Button" parent="MarginContainer" groups=["buttons"]]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "Back"
+
+[node name="RightPaddle" type="VBoxContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.5
+anchor_right = 0.8
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_jfu8g")
+
+[node name="KeyArrowUp" type="TextureRect" parent="RightPaddle"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("7_62f8b")
+
+[node name="Paddle" type="TextureRect" parent="RightPaddle"]
+custom_minimum_size = Vector2(20, 125)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_jfu8g")
+
+[node name="KeyArrowDown" type="TextureRect" parent="RightPaddle"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+texture = ExtResource("8_2q5co")
+
+[connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

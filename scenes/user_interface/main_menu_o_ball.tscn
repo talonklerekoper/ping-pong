@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0loi1imkr32b"]
+
+[ext_resource type="Script" uid="uid://cp1y606jfq544" path="res://scenes/user_interface/main_menu_o_ball.gd" id="1_88dkp"]
+[ext_resource type="Texture2D" uid="uid://dbrjf1iy36h1h" path="res://assets/white_rectangle.png" id="2_8hoo5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bar56"]
+size = Vector2(36, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88dkp"]
+size = Vector2(12, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hoo5"]
+size = Vector2(36, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hndja"]
+size = Vector2(12, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2fhec"]
+size = Vector2(12, 12)
+
+[node name="MainMenuOBall" type="Node2D"]
+script = ExtResource("1_88dkp")
+
+[node name="TopBorder" type="StaticBody2D" parent="."]
+position = Vector2(0, -48)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopBorder"]
+shape = SubResource("RectangleShape2D_bar56")
+
+[node name="RightBorder" type="StaticBody2D" parent="."]
+position = Vector2(24, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBorder"]
+shape = SubResource("RectangleShape2D_88dkp")
+
+[node name="BottomBorder" type="StaticBody2D" parent="."]
+position = Vector2(0, 48)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomBorder"]
+shape = SubResource("RectangleShape2D_8hoo5")
+
+[node name="LeftBorder" type="StaticBody2D" parent="."]
+position = Vector2(-24, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBorder"]
+shape = SubResource("RectangleShape2D_hndja")
+
+[node name="Ball" type="AnimatableBody2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 36)
+collision_layer = 4
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+shape = SubResource("RectangleShape2D_2fhec")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+scale = Vector2(12, 12)
+texture = ExtResource("2_8hoo5")

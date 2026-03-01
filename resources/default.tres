@@ -1,0 +1,46 @@
+[gd_resource type="Theme" load_steps=11 format=3 uid="uid://dpr2abuxv1323"]
+
+[ext_resource type="Texture2D" uid="uid://bhmmupy3p2i6v" path="res://assets/button_border.png" id="1_7bl14"]
+[ext_resource type="FontFile" uid="uid://c1lehy3jclfbs" path="res://assets/fonts/Kenney Pixel.ttf" id="1_i71n2"]
+[ext_resource type="Texture2D" uid="uid://btctrjp0gq2wd" path="res://assets/panel_border.png" id="1_vajuw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bl14"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hrfyl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eqc3b"]
+texture = ExtResource("1_7bl14")
+texture_margin_left = 5.0
+texture_margin_right = 5.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_44yck"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_300pt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2sp6u"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vajuw"]
+texture = ExtResource("1_vajuw")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[resource]
+default_font = ExtResource("1_i71n2")
+default_font_size = 72
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_7bl14")
+Button/styles/focus = SubResource("StyleBoxEmpty_hrfyl")
+Button/styles/hover = SubResource("StyleBoxTexture_eqc3b")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_44yck")
+Button/styles/normal = SubResource("StyleBoxEmpty_300pt")
+Button/styles/pressed = SubResource("StyleBoxEmpty_2sp6u")
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_vajuw")

@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bo6xxo0dv8lr5"]
+
+[ext_resource type="Texture2D" uid="uid://dbrjf1iy36h1h" path="res://assets/white_rectangle.png" id="1_7s4qf"]
+[ext_resource type="Script" uid="uid://cn6mywt6bhsy6" path="res://scenes/ball.gd" id="1_cxlvu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1dj2"]
+
+[sub_resource type="Curve" id="Curve_cxlvu"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_f7cbr"]
+offsets = PackedFloat32Array(0, 0.75, 1)
+colors = PackedColorArray(0.95332783, 0.8435574, 0, 1, 0.8775831, 0.470569, 0.09880822, 1, 0.340436, 0.23920527, 0.028235905, 1)
+
+[node name="Ball" type="AnimatableBody2D"]
+collision_layer = 4
+collision_mask = 15
+sync_to_physics = false
+script = ExtResource("1_cxlvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_n1dj2")
+
+[node name="Trail" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+emitting = false
+amount = 16
+texture = ExtResource("1_7s4qf")
+lifetime = 0.03
+draw_order = 1
+gravity = Vector2(0, 0)
+scale_amount_min = 15.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_cxlvu")
+color_ramp = SubResource("Gradient_f7cbr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(20, 20)
+texture = ExtResource("1_7s4qf")

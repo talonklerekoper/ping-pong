@@ -1,0 +1,12 @@
+class_name PaddleMovementBotEasy
+extends PaddleMovementBotPossible
+## PaddleMovement script for bot-controlled paddles with Easy bot difficulty.
+
+
+func _init(game_val: Node2D, paddle_val: AnimatableBody2D) -> void:
+	super(game_val, paddle_val)
+	maximum_target_offset_y = 25
+	initial_reaction_distance = game.ball_bound_dimensions.x / 2
+	reaction_distance_rally_decrement = 8
+	minimum_precision_distance = game.ball_bound_dimensions.x / 8
+	precision_distance_angle_increase = 200

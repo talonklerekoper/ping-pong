@@ -1,0 +1,82 @@
+[gd_scene load_steps=5 format=3 uid="uid://c13fo4isvts7j"]
+
+[ext_resource type="Script" uid="uid://c0tx4moc65tsp" path="res://scenes/user_interface/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://c3p04iv3y56fd" path="res://resources/title.tres" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://b0loi1imkr32b" path="res://scenes/user_interface/main_menu_o_ball.tscn" id="2_wu84c"]
+[ext_resource type="Theme" uid="uid://dpr2abuxv1323" path="res://resources/default.tres" id="3_bqqt6"]
+
+[node name="MainMenu" type="CanvasLayer"]
+script = ExtResource("1_l6cm7")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MainMenuOBall" parent="." instance=ExtResource("2_wu84c")]
+position = Vector2(1062, 423)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -15.5
+offset_right = 20.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_bqqt6")
+
+[node name="Title" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_ekxnf")
+text = "Ping  Pong"
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="LeftSpacer" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Buttons" type="VBoxContainer" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/HBoxContainer/Buttons" groups=["buttons"]]
+layout_mode = 2
+text = "Play"
+
+[node name="OptionsButton" type="Button" parent="VBoxContainer/HBoxContainer/Buttons" groups=["buttons"]]
+layout_mode = 2
+text = "Options"
+
+[node name="ControlsButton" type="Button" parent="VBoxContainer/HBoxContainer/Buttons" groups=["buttons"]]
+layout_mode = 2
+text = "Controls"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer/HBoxContainer/Buttons" groups=["buttons"]]
+layout_mode = 2
+text = "Quit"
+
+[node name="RightSpacer" type="Control" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Buttons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Buttons/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]

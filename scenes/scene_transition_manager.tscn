@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://dd44pmvyr5d54"]
+
+[ext_resource type="Script" uid="uid://qwvrdwkbj6qu" path="res://scenes/scene_transition_manager.gd" id="1_5433p"]
+
+[node name="SceneTransitionManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_5433p")
